@@ -1,30 +1,57 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" data-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="dark light">
     <title>Contact — Glenn</title>
-    <link href="https://fonts.googleapis.com/css2?family=Cardo&family=Pathway+Gothic+One&display=swap" rel="stylesheet">
+
+    <!-- Thème appliqué avant le premier rendu (évite le flash) : choix sauvegardé, sinon prefers-color-scheme -->
+    <script>
+        (function () {
+            try {
+                var t = localStorage.getItem('theme');
+                if (t !== 'light' && t !== 'dark') {
+                    t = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+                }
+                document.documentElement.setAttribute('data-theme', t);
+            } catch (e) { /* thème sombre par défaut */ }
+        })();
+    </script>
+
+    <!-- Polices : Satoshi (titres + texte) · Space Mono (données, badges, dates) -->
+    <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="./css/global.css">
 </head>
-<body>
+<body class="subpage">
 
-    <!-- NAVIGATION (Identique à l'accueil) -->
     <nav class="navbar">
         <div class="nav-container">
             <a href="index.html" class="logo">Glenn<span> M-A-M</span></a>
             <ul class="nav-links">
                 <li><a href="index.html" data-i18n="nav.home">Accueil</a></li>
+                <li><a href="projets.html" data-i18n="nav.projects">Mes Projets</a></li>
                 <li><a href="parcours.html" data-i18n="nav.journey">Mon Parcours</a></li>
-                <li><a href="hobbies.html">Hobbies</a></li>
+                <li><a href="hobbies.html" data-i18n="nav.hobbies">Hobbies</a></li>
                 <li><a href="contact.html" class="active" data-i18n="nav.contact">Contact</a></li>
             </ul>
-            <div class="burger"><div class="line1"></div><div class="line2"></div><div class="line3"></div></div>
-            <div class="lang-toggle">
-                <button class="lang-btn active" data-lang="fr" aria-label="Français">🇫🇷 <span class="lang-code">FR</span></button>
-                <button class="lang-btn" data-lang="en" aria-label="English">🇬🇧 <span class="lang-code">EN</span></button>
+            <div class="nav-tools">
+                <button class="theme-toggle" type="button" aria-label="Changer de thème clair / sombre" title="Changer de thème clair / sombre" data-i18n-aria="theme.toggle">
+                    <i class="fa-solid fa-sun" aria-hidden="true"></i>
+                    <i class="fa-solid fa-moon" aria-hidden="true"></i>
+                </button>
+                <div class="lang-toggle">
+                    <button class="lang-btn active" data-lang="fr" aria-label="Français">🇫🇷 <span class="lang-code">FR</span></button>
+                    <button class="lang-btn" data-lang="en" aria-label="English">🇬🇧 <span class="lang-code">EN</span></button>
+                </div>
             </div>
+            <div class="burger" aria-label="Menu"><div class="line1"></div><div class="line2"></div><div class="line3"></div></div>
         </div>
     </nav>
 
@@ -32,40 +59,34 @@
     <section class="contact-section">
         <div class="contact-container">
             <h1 class="section-title" data-i18n="contact.title">Restons en contact</h1>
-            <p class="contact-intro">
-                Vous avez un projet data, une opportunité d'alternance ou simplement envie d'échanger ? 
+            <p class="contact-intro" data-i18n="contact.intro">
+                Vous avez un projet data, une opportunité d'alternance ou simplement envie d'échanger ?
                 N'hésitez pas à me contacter via les canaux ci-dessous.
             </p>
 
             <div class="contact-cards">
-                
+
                 <!-- Carte Email -->
                 <div class="contact-card">
-                    <div class="icon-box">
-                        <i class="fa-solid fa-envelope"></i>
-                    </div>
-                    <h3>Email</h3>
-                    <p>Écrivez-moi directement</p>
-                    <a href="mailto:ton-email@exemple.com" class="contact-link">ton-email@exemple.com</a>
+                    <div class="icon-box"><i class="fa-solid fa-envelope"></i></div>
+                    <h3 data-i18n="contact.email.label">Email</h3>
+                    <p data-i18n="contact.email.desc">Écrivez-moi directement</p>
+                    <a href="mailto:g.madzoua@gmail.com" class="contact-link">g.madzoua@gmail.com</a>
                 </div>
 
                 <!-- Carte LinkedIn -->
                 <div class="contact-card">
-                    <div class="icon-box">
-                        <i class="fa-brands fa-linkedin-in"></i>
-                    </div>
-                    <h3>LinkedIn</h3>
-                    <p>Mon profil professionnel</p>
-                    <a href="https://www.linkedin.com/in/ton-profil" target="_blank" class="contact-link">Voir mon profil</a>
+                    <div class="icon-box"><i class="fa-brands fa-linkedin-in"></i></div>
+                    <h3 data-i18n="contact.linkedin.label">LinkedIn</h3>
+                    <p data-i18n="contact.linkedin.desc">Mon profil professionnel</p>
+                    <a href="https://www.linkedin.com/in/glenn-madzou-a-miere" target="_blank" rel="noopener" class="contact-link" data-i18n="contact.linkedin.link">Mon Profil</a>
                 </div>
 
-                <!-- Carte Localisation (Optionnel) -->
+                <!-- Carte Localisation -->
                 <div class="contact-card">
-                    <div class="icon-box">
-                        <i class="fa-solid fa-location-dot"></i>
-                    </div>
-                    <h3>Localisation</h3>
-                    <p>Disponible dans la région</p>
+                    <div class="icon-box"><i class="fa-solid fa-location-dot"></i></div>
+                    <h3 data-i18n="contact.location.label">Localisation</h3>
+                    <p data-i18n="contact.location.desc">Disponible dans la région</p>
                     <span class="location-text">Niort / France entière</span>
                 </div>
 
@@ -74,7 +95,7 @@
     </section>
 
     <footer>
-        <p data-i18n="footer">© 2025 Glenn. Tous droits réservés.</p>
+        <p data-i18n="footer">© 2026 Glenn. Tous droits réservés.</p>
     </footer>
 
     <script src="./js/i18n.js"></script>

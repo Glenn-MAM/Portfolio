@@ -1,318 +1,36 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" data-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="dark light">
     <title>Mes Projets — Glenn</title>
-    <link href="https://fonts.googleapis.com/css2?family=Cardo&family=Pathway+Gothic+One&display=swap" rel="stylesheet">
+
+    <!-- Thème appliqué avant le premier rendu (évite le flash) : choix sauvegardé, sinon prefers-color-scheme -->
+    <script>
+        (function () {
+            try {
+                var t = localStorage.getItem('theme');
+                if (t !== 'light' && t !== 'dark') {
+                    t = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+                }
+                document.documentElement.setAttribute('data-theme', t);
+            } catch (e) { /* thème sombre par défaut */ }
+        })();
+    </script>
+
+    <!-- Polices : Satoshi (titres + texte) · Space Mono (données, badges, dates) -->
+    <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/devicon.min.css">
     <link rel="stylesheet" href="./css/global.css">
-    <style>
-        body { padding-top: 70px; background-color: var(--light); }
-
-        /* ===== PAGE HEADER ===== */
-        .page-header {
-            text-align: center;
-            padding: 50px 20px 40px;
-            background: linear-gradient(160deg, #eef4ff 0%, #f5f6fa 60%);
-            position: relative;
-            overflow: hidden;
-        }
-        .page-header::before {
-            content: '';
-            position: absolute;
-            width: 350px; height: 350px;
-            background: radial-gradient(circle, rgba(0,119,255,0.08), transparent 70%);
-            top: -80px; right: -60px;
-            border-radius: 50%; pointer-events: none;
-        }
-        .header-content { position: relative; z-index: 1; }
-        .page-header .section-title {
-            font-family: var(--font-title);
-            font-size: 42px;
-            color: var(--primary);
-            margin-bottom: 14px;
-        }
-        .page-header .section-subtitle {
-            max-width: 700px;
-            margin: 0 auto;
-            color: var(--text-grey);
-            font-size: 15px;
-            line-height: 1.65;
-        }
-
-        /* ===== YEAR SECTION ===== */
-        .year-section { margin-bottom: 60px; }
-        .year-title {
-            font-family: var(--font-title);
-            font-size: 32px;
-            color: var(--primary);
-            padding-bottom: 10px;
-            margin-bottom: 28px;
-            display: inline-flex;
-            align-items: center;
-            gap: 12px;
-            position: relative;
-        }
-        .year-title::after {
-            content: '';
-            position: absolute;
-            bottom: 0; left: 0;
-            width: 100%;
-            height: 2px;
-            background: linear-gradient(90deg, var(--primary), transparent);
-            border-radius: 2px;
-        }
-
-        /* ===== PROJECT CARDS ===== */
-        .projects-container {
-            max-width: 1100px;
-            margin: 0 auto;
-            padding: 40px 20px 80px;
-        }
-        .projects-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 28px;
-        }
-        .project-card {
-            position: relative;
-            border-radius: 16px;
-            overflow: hidden;
-            cursor: pointer;
-            box-shadow: 0 8px 24px rgba(16,24,40,0.07);
-            transition: transform 0.35s ease, box-shadow 0.35s ease;
-            background: var(--white);
-            height: 260px;
-        }
-        .project-card img {
-            width: 100%; height: 100%;
-            object-fit: cover;
-            transition: transform 0.5s ease;
-        }
-        .project-overlay {
-            position: absolute; top: 0; left: 0;
-            width: 100%; height: 100%;
-            background: linear-gradient(160deg, rgba(0,80,200,0.92), rgba(0,40,120,0.95));
-            color: var(--white);
-            display: flex; flex-direction: column;
-            justify-content: center; align-items: center;
-            opacity: 0;
-            transition: opacity 0.3s ease;
-            padding: 20px;
-            text-align: center;
-        }
-        .project-overlay h3 {
-            font-family: var(--font-title);
-            font-size: 26px; margin-bottom: 6px;
-            transform: translateY(16px);
-            transition: transform 0.3s ease;
-            color: #fff;
-        }
-        .project-overlay span {
-            font-size: 14px; font-weight: 600;
-            opacity: 0.85;
-            transform: translateY(16px);
-            transition: transform 0.3s ease 0.05s;
-            font-family: var(--font-title);
-        }
-        .project-overlay i {
-            font-size: 28px; margin-top: 14px;
-            transform: scale(0);
-            transition: transform 0.3s ease 0.1s;
-        }
-        .project-card:hover { transform: translateY(-6px); box-shadow: 0 20px 45px rgba(0,119,255,0.15); }
-        .project-card:hover img { transform: scale(1.08); }
-        .project-card:hover .project-overlay { opacity: 1; }
-        .project-card:hover .project-overlay h3,
-        .project-card:hover .project-overlay span { transform: translateY(0); }
-        .project-card:hover .project-overlay i { transform: scale(1); }
-
-        /* Tech pill sur les cartes */
-        .project-tech-pill {
-            position: absolute;
-            top: 14px; left: 14px;
-            background: rgba(0,119,255,0.12);
-            color: var(--primary);
-            padding: 4px 10px;
-            border-radius: 20px;
-            font-size: 12px;
-            font-family: var(--font-title);
-            letter-spacing: 0.5px;
-            z-index: 5;
-            backdrop-filter: blur(4px);
-            border: 1px solid rgba(0,119,255,0.2);
-            transition: opacity 0.3s ease;
-        }
-        .project-card:hover .project-tech-pill { opacity: 0; }
-
-        /* ===== MODAL projet standard ===== */
-        .modal {
-            display: none;
-            position: fixed; z-index: 2000;
-            left: 0; top: 0;
-            width: 100%; height: 100%;
-            background-color: rgba(10,15,30,0.65);
-            backdrop-filter: blur(6px);
-            animation: fadeInModal 0.3s;
-        }
-        @keyframes fadeInModal { from {opacity: 0;} to {opacity: 1;} }
-        .modal-content {
-            background-color: var(--white);
-            margin: 8% auto;
-            padding: 44px;
-            border-radius: 20px;
-            width: 90%; max-width: 600px;
-            position: relative;
-            box-shadow: 0 30px 60px rgba(0,0,0,0.2);
-            animation: slideInModal 0.3s;
-            border-top: 4px solid var(--primary);
-        }
-        @keyframes slideInModal { from {transform: translateY(-40px); opacity: 0;} to {transform: translateY(0); opacity: 1;} }
-        .close-modal {
-            color: #bbb; float: right;
-            font-size: 28px; font-weight: bold;
-            cursor: pointer; transition: 0.2s;
-            line-height: 1;
-        }
-        .close-modal:hover { color: var(--dark); }
-        #modal-title {
-            font-family: var(--font-title);
-            font-size: 30px; color: var(--primary);
-            margin-bottom: 8px; clear: both;
-        }
-        .modal-meta {
-            font-size: 13px; color: #999;
-            margin-bottom: 14px;
-            text-transform: uppercase; letter-spacing: 1px;
-        }
-        .tech-badge {
-            display: inline-block;
-            background: rgba(0,119,255,0.08);
-            color: var(--primary);
-            padding: 5px 14px; border-radius: 20px;
-            font-size: 13px; font-family: var(--font-title);
-            margin-bottom: 20px;
-            border: 1px solid rgba(0,119,255,0.2);
-        }
-        .modal-description {
-            font-size: 15px; line-height: 1.65;
-            color: var(--text-grey); margin-bottom: 28px;
-        }
-        .modal-actions { display: flex; gap: 14px; flex-wrap: wrap; }
-
-        /* ===== MODAL PDF (KNIME / Power BI) ===== */
-        #pdfModal {
-            display: none;
-            position: fixed; z-index: 3000;
-            left: 0; top: 0;
-            width: 100%; height: 100%;
-            background-color: rgba(10,15,30,0.78);
-            backdrop-filter: blur(8px);
-            animation: fadeInModal 0.3s;
-        }
-        .pdf-modal-content {
-            background: #1a1f2e;
-            margin: 2% auto;
-            border-radius: 20px;
-            width: 94%; max-width: 1050px;
-            height: 90vh;
-            position: relative;
-            box-shadow: 0 40px 80px rgba(0,0,0,0.5);
-            animation: slideInModal 0.3s;
-            display: flex;
-            flex-direction: column;
-            overflow: hidden;
-            border: 1px solid rgba(0,119,255,0.2);
-        }
-        .pdf-modal-header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 18px 28px;
-            background: linear-gradient(90deg, #0077ff15, transparent);
-            border-bottom: 1px solid rgba(255,255,255,0.07);
-            flex-shrink: 0;
-        }
-        .pdf-modal-title {
-            font-family: var(--font-title);
-            font-size: 20px;
-            color: #fff;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-        .pdf-modal-title i { color: var(--primary); }
-        .pdf-modal-actions {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-        .pdf-open-btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            padding: 8px 18px;
-            background: var(--primary);
-            color: #fff;
-            border-radius: 8px;
-            font-family: var(--font-title);
-            font-size: 14px;
-            text-decoration: none;
-            transition: background 0.2s, transform 0.2s;
-        }
-        .pdf-open-btn:hover { background: #005ecb; transform: translateY(-1px); }
-        .close-pdf-modal {
-            width: 36px; height: 36px;
-            border-radius: 50%;
-            background: rgba(255,255,255,0.08);
-            border: 1px solid rgba(255,255,255,0.15);
-            color: #fff;
-            font-size: 18px;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: background 0.2s;
-        }
-        .close-pdf-modal:hover { background: rgba(255,0,0,0.3); }
-        #pdfViewer {
-            flex: 1;
-            width: 100%;
-            border: none;
-            background: #fff;
-        }
-
-        /* Placeholder Render */
-        .render-placeholder {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
-            padding: 20px;
-            background: rgba(0,119,255,0.04);
-            border: 1.5px dashed rgba(0,119,255,0.25);
-            border-radius: 12px;
-            margin-bottom: 24px;
-            text-align: center;
-        }
-        .render-placeholder i { font-size: 28px; color: var(--primary); opacity: 0.6; }
-        .render-placeholder p { font-size: 13px; color: var(--text-grey); }
-        .render-placeholder strong { color: var(--primary); }
-
-        /* Responsive */
-        @media (max-width: 768px) {
-            .projects-grid { grid-template-columns: 1fr; }
-            .modal-content { margin: 18% auto; width: 95%; padding: 28px; }
-            .modal-actions { flex-direction: column; }
-            .modal-actions .btn { width: 100%; justify-content: center; }
-            .pdf-modal-content { margin: 0; width: 100%; height: 100%; border-radius: 0; }
-        }
-    </style>
 </head>
-<body>
+<body class="subpage">
 
     <nav class="navbar">
         <div class="nav-container">
@@ -321,16 +39,20 @@
                 <li><a href="index.html" data-i18n="nav.home">Accueil</a></li>
                 <li><a href="projets.html" class="active" data-i18n="nav.projects">Mes Projets</a></li>
                 <li><a href="parcours.html" data-i18n="nav.journey">Mon Parcours</a></li>
-                <li><a href="hobbies.html">Hobbies</a></li>
-                <li><a href="index.html#contact">Contact</a></li>
+                <li><a href="hobbies.html" data-i18n="nav.hobbies">Hobbies</a></li>
+                <li><a href="index.html#contact" data-i18n="nav.contact">Contact</a></li>
             </ul>
-            <div class="burger">
-                <div class="line1"></div><div class="line2"></div><div class="line3"></div>
+            <div class="nav-tools">
+                <button class="theme-toggle" type="button" aria-label="Changer de thème clair / sombre" title="Changer de thème clair / sombre" data-i18n-aria="theme.toggle">
+                    <i class="fa-solid fa-sun" aria-hidden="true"></i>
+                    <i class="fa-solid fa-moon" aria-hidden="true"></i>
+                </button>
+                <div class="lang-toggle">
+                    <button class="lang-btn active" data-lang="fr" aria-label="Français">🇫🇷 <span class="lang-code">FR</span></button>
+                    <button class="lang-btn" data-lang="en" aria-label="English">🇬🇧 <span class="lang-code">EN</span></button>
+                </div>
             </div>
-            <div class="lang-toggle">
-              <button class="lang-btn active" data-lang="fr" aria-label="Français">🇫🇷 <span class="lang-code">FR</span></button>
-              <button class="lang-btn" data-lang="en" aria-label="English">🇬🇧 <span class="lang-code">EN</span></button>
-            </div>
+            <div class="burger" aria-label="Menu"><div class="line1"></div><div class="line2"></div><div class="line3"></div></div>
         </div>
     </nav>
 
@@ -345,12 +67,46 @@
 
     <div class="projects-container">
 
+        <!-- ===== FILTRES ===== -->
+        <div class="projects-filters" data-filter-bar role="region" aria-label="Filtres des projets">
+            <div class="filter-group">
+                <span class="filter-label" data-i18n="projects.filter.tools">Outil / Technologie</span>
+                <div class="filter-chips">
+                    <button type="button" class="chip active" data-filter-type="tool" data-value="all" aria-pressed="true" data-i18n="projects.filter.all">Tous</button>
+                    <button type="button" class="chip" data-filter-type="tool" data-value="python" aria-pressed="false">Python</button>
+                    <button type="button" class="chip" data-filter-type="tool" data-value="powerbi" aria-pressed="false">Power BI</button>
+                    <button type="button" class="chip" data-filter-type="tool" data-value="sql" aria-pressed="false" data-i18n="projects.filter.sql">SQL / MySQL</button>
+                    <button type="button" class="chip" data-filter-type="tool" data-value="django" aria-pressed="false">Django</button>
+                    <button type="button" class="chip" data-filter-type="tool" data-value="knime" aria-pressed="false">KNIME</button>
+                    <button type="button" class="chip" data-filter-type="tool" data-value="talend" aria-pressed="false">Talend</button>
+                    <button type="button" class="chip" data-filter-type="tool" data-value="php" aria-pressed="false">PHP</button>
+                </div>
+            </div>
+            <div class="filter-group">
+                <span class="filter-label" data-i18n="projects.filter.category">Catégorie métier</span>
+                <div class="filter-chips">
+                    <button type="button" class="chip active" data-filter-type="category" data-value="all" aria-pressed="true" data-i18n="projects.filter.allcat">Toutes les catégories</button>
+                    <button type="button" class="chip" data-filter-type="category" data-value="bi" aria-pressed="false" data-i18n="projects.cat.bi">Business Intelligence &amp; Viz</button>
+                    <button type="button" class="chip" data-filter-type="category" data-value="ml" aria-pressed="false" data-i18n="projects.cat.ml">Machine Learning &amp; Data Science</button>
+                    <button type="button" class="chip" data-filter-type="category" data-value="de" aria-pressed="false" data-i18n="projects.cat.de">Data Engineering &amp; ETL</button>
+                    <button type="button" class="chip" data-filter-type="category" data-value="web" aria-pressed="false" data-i18n="projects.cat.web">Développement Web &amp; SI</button>
+                </div>
+            </div>
+            <div class="filters-footer">
+                <p class="results-count" id="resultsCount" aria-live="polite">8 projets affichés</p>
+                <button type="button" class="filter-reset" id="filterReset" disabled data-i18n="projects.filter.reset">Réinitialiser les filtres</button>
+            </div>
+        </div>
+
+        <p class="no-results" id="noResults" hidden data-i18n="projects.count.none">Aucun projet ne correspond à cette combinaison de filtres.</p>
+
         <!-- ANNÉE 2026 -->
         <div class="year-section">
             <h2 class="year-title">2026</h2>
             <div class="projects-grid">
 
                 <div class="project-card"
+                     data-tools="python django" data-category="web"
                      data-title="Développement Web Full-Stack (Python/Django)"
                      data-year="2026" data-duration="1 mois" data-tech="Python (Django)"
                      data-desc="Dans le cadre d'un projet de développement individuel, j'ai conçu et réalisé intégralement une application web dynamique en utilisant le framework Python Django. J'ai piloté toutes les phases du cycle de vie logiciel : de l'analyse des besoins à la modélisation technique (conception d'un diagramme de classes UML optimisé) et à l'implémentation de la base de données. L'application intègre une gestion avancée des utilisateurs avec différents niveaux de droits et propose une interface structurée autour de menus dynamiques. Ce projet démontre ma capacité à transformer un cahier des charges fonctionnel en une solution web opérationnelle."
@@ -369,6 +125,7 @@
                 </div>
 
                 <div class="project-card"
+                     data-tools="knime" data-category="ml"
                      data-title="Prédiction via apprentissage supervisé"
                      data-year="2026" data-duration="5 jours" data-tech="KNIME"
                      data-desc="Projet de modélisation prédictive (Classification Multiclasse) réalisé avec KNIME Analytics. Mise en œuvre et comparaison de trois algorithmes (Random Forest, Arbres de décision, KNN) avec optimisation des hyperparamètres pour identifier les meilleurs crus malgré un fort déséquilibre des classes."
@@ -390,6 +147,7 @@
                 </div>
 
                 <div class="project-card"
+                     data-tools="python" data-category="ml"
                      data-title="Tableau de Bord Investissement Immobilier"
                      data-year="2026" data-duration="1 jour" data-tech="Python (Gradio, scikit-learn)"
                      data-desc="J'ai réalisé un tableau de bord d'investissement immobilier intégrant un modèle de Machine Learning prédictif. Face à un dataset complexe comportant des incohérences temporelles et géographiques, j'ai mené un audit rigoureux et une phase de Feature Engineering pour nettoyer les données. J'ai entraîné un modèle de régression (atteignant une performance > 0.75 sur le jeu de test) pour estimer la juste valeur des biens. Le livrable final est une interface interactive (Gradio) qui compare instantanément la rentabilité financière de deux stratégies (Achat-Revente vs Locatif)."
@@ -409,6 +167,7 @@
                 </div>
 
                 <div class="project-card"
+                     data-tools="powerbi" data-category="bi"
                      data-title="Business Intelligence & Data Visualisation"
                      data-year="2026" data-duration="2 semaines" data-tech="Power BI"
                      data-desc="Dans le cadre de mon Master 2, j'ai conçu un tableau de bord analytique complet sous Power BI sur le thème des Facteurs déterminants de la santé publique mondiale. Exploitant les données de l'OMS (Global Health Observatory), j'ai construit un modèle de données complexe pour répondre à une problématique économique clé : l'impact réel des dépenses de santé sur l'espérance de vie. Le rapport interactif de 4 pages guide l'utilisateur d'une vue macroscopique (carte mondiale) vers une analyse fine des corrélations et de la transition épidémiologique. J'ai intégré des fonctionnalités de Drill-down par pays et un mode inclusif pour daltoniens."
@@ -438,6 +197,7 @@
             <div class="projects-grid">
 
                 <div class="project-card"
+                     data-tools="talend sql" data-category="de"
                      data-title="Automatisation ETL — Entrepôt de Données"
                      data-year="2025" data-duration="1 mois" data-tech="Talend Open Studio, MySQL, SQL"
                      data-desc="Conception et alimentation d'un entrepôt de données (Data Warehouse) pour une mutuelle d'assurance santé. J'ai modélisé un schéma en étoile (1 table de faits + 6 dimensions) sous MySQL, puis automatisé l'ensemble du pipeline ETL avec Talend Open Studio : extraction des sources, transformation et nettoyage des données (valeurs nulles, normalisation des formats), puis chargement dans le Data Warehouse. Le projet couvre l'intégralité du cycle de vie de la donnée décisionnelle."
@@ -467,6 +227,7 @@
             <div class="projects-grid">
 
                 <div class="project-card"
+                     data-tools="sql php" data-category="web"
                      data-title="Projet 'Fil Rouge'"
                      data-year="2024" data-duration="6 mois" data-tech="SQL, PHP, MySQL"
                      data-desc="Dans le cadre de mon projet 'Fil Rouge' de Master 1, j'ai piloté la conception de A à Z du Système d'Information du centre périscolaire 'Les Bambins'. J'ai couvert l'ensemble du cycle de vie du projet : de l'urbanisation stratégique (cartographie des processus BPMN, modèle SIPOC) à la modélisation de la base de données relationnelle (UML, MySQL). J'ai ensuite assuré le développement technique de l'application web en PHP Objet selon une architecture MVC, implémentant des modules complexes pour la gestion des inscriptions, la planification des activités et le suivi RH des animateurs."
@@ -493,7 +254,7 @@
             <div class="projects-grid">
 
                 <div class="project-card"
-                     onclick="openModal(this)"
+                     data-tools="python" data-category="bi"
                      data-title="Analyse Auto-Écoles"
                      data-year="2023" data-duration="5 jours" data-tech="Python, Folium, API Data.gouv"
                      data-desc="Dans le cadre de la conception d'un outil d'aide à la décision, j'ai développé une application Python complète alliant Web Scraping et interrogation d'API. Partant d'un jeu de données brut sur les auto-écoles, j'ai automatisé l'enrichissement des données via l'API Base Adresse Nationale pour obtenir une géolocalisation précise. J'ai ensuite assuré le nettoyage et le traitement des données (Data Cleaning) pour produire un tableau de bord dynamique intégrant des cartographies interactives et des graphiques comparatifs des taux de réussite par ville et région."
@@ -521,6 +282,7 @@
             <div class="projects-grid">
 
                 <div class="project-card"
+                     data-tools="python" data-category="bi"
                      data-title="Tableau de bord décisionnel Python"
                      data-year="2022" data-duration="2 semaines" data-tech="Excel, Python (Folium, Pandas), HTML/CSS/JS"
                      data-desc="Pour optimiser le pilotage des relations IUT/Entreprises, j'ai conçu un outil de reporting dynamique analysant 5 années d'historique de stages. En travaillant selon la méthode Agile SCRUM (gestion de backlog, sprints), j'ai structuré les données pour faire émerger des indicateurs clés : répartition territoriale, analyse sectorielle (codes NAF/APE) et évolution des partenariats. Ce projet a abouti à la livraison d'un tableau de bord intuitif permettant au service communication de visualiser les flux de mobilité étudiante et le palmarès des structures d'accueil."

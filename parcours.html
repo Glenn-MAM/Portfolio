@@ -1,24 +1,38 @@
 <!DOCTYPE html>
-<html lang="fr">
-
+<html lang="fr" data-theme="dark">
 <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="dark light">
     <title>Mon Parcours — Glenn</title>
-    <link href="https://fonts.googleapis.com/css2?family=Cardo&family=Pathway+Gothic+One&display=swap" rel="stylesheet">
+
+    <!-- Thème appliqué avant le premier rendu (évite le flash) : choix sauvegardé, sinon prefers-color-scheme -->
+    <script>
+        (function () {
+            try {
+                var t = localStorage.getItem('theme');
+                if (t !== 'light' && t !== 'dark') {
+                    t = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+                }
+                document.documentElement.setAttribute('data-theme', t);
+            } catch (e) { /* thème sombre par défaut */ }
+        })();
+    </script>
+
+    <!-- Polices : Satoshi (titres + texte) · Space Mono (données, badges, dates) -->
+    <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- Devicon pour les logos des outils -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/devicon.min.css">
     <link rel="stylesheet" href="./css/global.css">
     <link rel="stylesheet" href="./css/Timeline.css">
-    <style>
-        body {
-            padding-top: 70px;
-        }
-    </style>
 </head>
+<body class="subpage">
 
-<body>
     <nav class="navbar">
         <div class="nav-container">
             <a href="index.html" class="logo">Glenn<span> M-A-M</span></a>
@@ -26,18 +40,20 @@
                 <li><a href="index.html" data-i18n="nav.home">Accueil</a></li>
                 <li><a href="projets.html" data-i18n="nav.projects">Mes Projets</a></li>
                 <li><a href="parcours.html" class="active" data-i18n="nav.journey">Mon Parcours</a></li>
-                <li><a href="hobbies.html">Hobbies</a></li>
-                <li><a href="index.html#contact">Contact</a></li>
+                <li><a href="hobbies.html" data-i18n="nav.hobbies">Hobbies</a></li>
+                <li><a href="index.html#contact" data-i18n="nav.contact">Contact</a></li>
             </ul>
-            <div class="burger">
-                <div class="line1"></div>
-                <div class="line2"></div>
-                <div class="line3"></div>
+            <div class="nav-tools">
+                <button class="theme-toggle" type="button" aria-label="Changer de thème clair / sombre" title="Changer de thème clair / sombre" data-i18n-aria="theme.toggle">
+                    <i class="fa-solid fa-sun" aria-hidden="true"></i>
+                    <i class="fa-solid fa-moon" aria-hidden="true"></i>
+                </button>
+                <div class="lang-toggle">
+                    <button class="lang-btn active" data-lang="fr" aria-label="Français">🇫🇷 <span class="lang-code">FR</span></button>
+                    <button class="lang-btn" data-lang="en" aria-label="English">🇬🇧 <span class="lang-code">EN</span></button>
+                </div>
             </div>
-            <div class="lang-toggle">
-              <button class="lang-btn active" data-lang="fr" aria-label="Français">🇫🇷 <span class="lang-code">FR</span></button>
-              <button class="lang-btn" data-lang="en" aria-label="English">🇬🇧 <span class="lang-code">EN</span></button>
-            </div>
+            <div class="burger" aria-label="Menu"><div class="line1"></div><div class="line2"></div><div class="line3"></div></div>
         </div>
     </nav>
 
@@ -51,7 +67,7 @@
 
     <section class="timeline" id="timeline">
         <ul>
-            <li class="timeline-item right" data-year="2024">
+            <li class="timeline-item right" id="abb" data-year="2024">
                 <span class="dot" aria-hidden="true"></span>
                 <div class="box">
                     <div class="meta"><i class="fa-solid fa-laptop-code icon"></i><span class="year" data-i18n="journey.abb.period">Avril - Septembre
@@ -78,7 +94,7 @@ J'ai également participé à la validation des données tarifaires dans les sys
                     </a>
                 </div>
             </li>
-            <li class="timeline-item left" data-year="2025">
+            <li class="timeline-item left" id="m2" data-year="2025">
                 <span class="dot" aria-hidden="true"></span>
                 <div class="box">
                     <div class="meta"><i class="fa-solid fa-graduation-cap icon"></i><span class="year" data-i18n="journey.m2.period">2024 -
@@ -106,7 +122,7 @@ J'ai également participé à la validation des données tarifaires dans les sys
                     </a>
                 </div>
             </li>
-            <li class="timeline-item right" data-year="2024">
+            <li class="timeline-item right" id="dsh" data-year="2024">
                 <span class="dot" aria-hidden="true"></span>
                 <div class="box">
                     <div class="meta"><i class="fa-solid fa-laptop-code icon"></i><span class="year" data-i18n="journey.dsh.period">2023 - 2024</span>
@@ -130,7 +146,7 @@ J'ai également participé à la validation des données tarifaires dans les sys
                     </a>
                 </div>
             </li>
-            <li class="timeline-item left" data-year="2024">
+            <li class="timeline-item left" id="seolis" data-year="2024">
                 <span class="dot" aria-hidden="true"></span>
                 <div class="box">
                     <div class="meta"><i class="fa-solid fa-laptop-code icon"></i><span class="year" data-i18n="journey.seolis.period">Avril - Juin
@@ -154,7 +170,7 @@ J'ai également participé à la validation des données tarifaires dans les sys
                     </a>
                 </div>
             </li>
-            <li class="timeline-item right" data-year="2024">
+            <li class="timeline-item right" id="but" data-year="2024">
                 <span class="dot" aria-hidden="true"></span>
                 <div class="box">
                     <div class="meta"><i class="fa-solid fa-graduation-cap icon"></i><span class="year" data-i18n="journey.but.period">2021-2024</span>
@@ -184,7 +200,7 @@ J'ai également participé à la validation des données tarifaires dans les sys
                 </div>
             </li>
 
-            <li class="timeline-item left" data-year="2021">
+            <li class="timeline-item left" id="bac" data-year="2021">
                 <span class="dot" aria-hidden="true"></span>
                 <div class="box">
                     <div class="meta"><i class="fa-solid fa-graduation-cap icon"></i><span class="year" data-i18n="journey.bac.period">2021 </span>

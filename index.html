@@ -1,242 +1,34 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" data-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="dark light">
     <title>Portfolio — Glenn</title>
-    
-    <link href="https://fonts.googleapis.com/css2?family=Cardo&family=Pathway+Gothic+One&display=swap" rel="stylesheet">
+
+    <!-- Thème appliqué avant le premier rendu (évite le flash) : choix sauvegardé, sinon prefers-color-scheme -->
+    <script>
+        (function () {
+            try {
+                var t = localStorage.getItem('theme');
+                if (t !== 'light' && t !== 'dark') {
+                    t = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+                }
+                document.documentElement.setAttribute('data-theme', t);
+            } catch (e) { /* thème sombre par défaut */ }
+        })();
+    </script>
+
+    <!-- Polices : Satoshi (titres + texte) · Space Mono (données, badges, dates) -->
+    <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/devicon.min.css">
     <link rel="stylesheet" href="./css/global.css">
-    <style>
-        /* ===== SKILLS TICKER (scrolling banner) ===== */
-        .skills-ticker-wrap {
-            width: 100%;
-            overflow: hidden;
-            margin-top: 32px;
-            padding: 4px 0;
-            /* fade edges */
-            -webkit-mask-image: linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%);
-            mask-image: linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%);
-        }
-        .skills-ticker-track {
-            display: flex;
-            gap: 14px;
-            width: max-content;
-            animation: tickerScroll 28s linear infinite;
-        }
-        .skills-ticker-wrap:hover .skills-ticker-track {
-            animation-play-state: paused;
-        }
-        @keyframes tickerScroll {
-            0%   { transform: translateX(0); }
-            100% { transform: translateX(-50%); }
-        }
-        .skill-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            padding: 8px 18px;
-            background: var(--white);
-            border: 1.5px solid rgba(0,119,255,0.13);
-            border-radius: 30px;
-            font-family: var(--font-title);
-            font-size: 15px;
-            color: var(--dark);
-            white-space: nowrap;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
-            transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
-            cursor: default;
-            user-select: none;
-        }
-        .skill-badge i { font-size: 18px; }
-        .skill-badge:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 8px 20px rgba(0,119,255,0.14);
-            border-color: rgba(0,119,255,0.38);
-        }
-
-        /* ===== HOBBIES CAROUSEL ===== */
-        .hobby-carousel-section {
-            padding: 80px 20px;
-            background: linear-gradient(135deg, #0f1623 0%, #111827 100%);
-            text-align: center;
-        }
-        .hobby-carousel-section .section-title { color: #fff; }
-        .hobby-carousel-section .section-subtitle { color: rgba(255,255,255,0.55); margin-bottom: 50px; }
-
-        .hobby-carousel-container {
-            position: relative;
-            max-width: 700px;
-            margin: 0 auto;
-        }
-
-        .hobby-slide {
-            display: none;
-            animation: hobbyFadeIn 0.5s ease;
-        }
-        .hobby-slide.active { display: block; }
-        @keyframes hobbyFadeIn {
-            from { opacity: 0; transform: translateY(14px); }
-            to   { opacity: 1; transform: translateY(0); }
-        }
-
-        .hobby-card-unique {
-            background: rgba(255,255,255,0.04);
-            border: 1px solid rgba(255,255,255,0.10);
-            border-radius: 24px;
-            overflow: hidden;
-            box-shadow: 0 20px 60px rgba(0,0,0,0.45);
-            backdrop-filter: blur(6px);
-        }
-
-        .hobby-card-unique .hcu-img {
-            width: 100%;
-            height: 320px;
-            object-fit: cover;
-            display: block;
-            border-radius: 24px 24px 0 0;
-            transition: transform 0.6s ease;
-        }
-        .hobby-card-unique:hover .hcu-img { transform: scale(1.04); }
-
-        .hcu-body {
-            padding: 28px 36px 32px;
-            display: flex;
-            align-items: center;
-            gap: 18px;
-        }
-        .hcu-icon {
-            width: 52px;
-            height: 52px;
-            border-radius: 50%;
-            background: var(--primary);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 22px;
-            color: #fff;
-            flex-shrink: 0;
-            box-shadow: 0 4px 14px rgba(0,119,255,0.4);
-        }
-        .hcu-text { text-align: left; }
-        .hcu-text h3 {
-            font-family: var(--font-title);
-            font-size: 26px;
-            color: #fff;
-            margin-bottom: 4px;
-        }
-        .hcu-text p {
-            font-size: 14px;
-            color: rgba(255,255,255,0.5);
-        }
-
-        /* Progress bar */
-        .hobby-progress-bar {
-            height: 3px;
-            background: rgba(255,255,255,0.1);
-            border-radius: 2px;
-            margin: 24px auto 0;
-            max-width: 700px;
-            overflow: hidden;
-        }
-        .hobby-progress-fill {
-            height: 100%;
-            background: var(--primary);
-            border-radius: 2px;
-            width: 0%;
-            transition: width linear;
-        }
-
-        /* Arrows */
-        .hobby-arrows {
-            display: flex;
-            justify-content: center;
-            gap: 14px;
-            margin-top: 22px;
-        }
-        .hobby-arrow-btn {
-            width: 44px;
-            height: 44px;
-            border-radius: 50%;
-            border: 1.5px solid rgba(255,255,255,0.2);
-            background: rgba(255,255,255,0.05);
-            color: #fff;
-            font-size: 16px;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: background 0.25s, border-color 0.25s, transform 0.2s;
-        }
-        .hobby-arrow-btn:hover {
-            background: var(--primary);
-            border-color: var(--primary);
-            transform: scale(1.1);
-        }
-
-        /* Dots */
-        .hobby-dots {
-            display: flex;
-            justify-content: center;
-            gap: 8px;
-            margin-top: 18px;
-        }
-        .hobby-dot {
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            background: rgba(255,255,255,0.25);
-            cursor: pointer;
-            transition: background 0.3s, transform 0.3s;
-        }
-        .hobby-dot.active {
-            background: var(--primary);
-            transform: scale(1.35);
-        }
-
-        /* Modernized contact card */
-        .contact-card {
-            position: relative;
-            overflow: hidden;
-        }
-        .contact-card::before {
-            content: '';
-            position: absolute;
-            left: 0; top: 0;
-            width: 3px; height: 0;
-            background: var(--primary);
-            border-radius: 3px 0 0 3px;
-            transition: height 0.3s ease;
-        }
-        .contact-card:hover::before { height: 100%; }
-
-        /* ── Responsive index.html ── */
-        @media (max-width: 768px) {
-            /* Skills ticker : réduire la vitesse sur mobile */
-            .skills-ticker-track { animation-duration: 22s; }
-            .skills-ticker-wrap { margin-top: 22px; }
-
-            /* Hobby carousel */
-            .hobby-carousel-container { padding: 0 10px; }
-            .hobby-card-unique .hcu-img { height: 200px; }
-            .hcu-body { flex-direction: column; align-items: flex-start; padding: 16px; gap: 10px; }
-            .hcu-text h3 { font-size: 19px; }
-        }
-
-        @media (max-width: 480px) {
-            /* Ticker encore plus lent sur petit mobile */
-            .skills-ticker-track { animation-duration: 18s; }
-
-            /* Hobby */
-            .hobby-card-unique .hcu-img { height: 160px; }
-            .hcu-body { padding: 14px 12px; }
-            .hcu-text h3 { font-size: 16px; }
-            .hcu-text p { font-size: 12px; }
-            .hobby-arrow-btn { width: 38px; height: 38px; font-size: 14px; }
-        }
-    </style>
 </head>
 <body>
 
@@ -247,42 +39,41 @@
                 <li><a href="#accueil" class="active" data-i18n="nav.home">Accueil</a></li>
                 <li><a href="projets.html" data-i18n="nav.projects">Mes Projets</a></li>
                 <li><a href="parcours.html" data-i18n="nav.journey">Mon Parcours</a></li>
-                <li><a href="hobbies.html">Hobbies</a></li>
+                <li><a href="hobbies.html" data-i18n="nav.hobbies">Hobbies</a></li>
                 <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
             </ul>
-            <div class="burger">
+            <div class="nav-tools">
+                <button class="theme-toggle" type="button" aria-label="Changer de thème clair / sombre" title="Changer de thème clair / sombre" data-i18n-aria="theme.toggle">
+                    <i class="fa-solid fa-sun" aria-hidden="true"></i>
+                    <i class="fa-solid fa-moon" aria-hidden="true"></i>
+                </button>
+                <div class="lang-toggle">
+                    <button class="lang-btn active" data-lang="fr" aria-label="Français">🇫🇷 <span class="lang-code">FR</span></button>
+                    <button class="lang-btn" data-lang="en" aria-label="English">🇬🇧 <span class="lang-code">EN</span></button>
+                </div>
+            </div>
+            <div class="burger" aria-label="Menu">
                 <div class="line1"></div>
                 <div class="line2"></div>
                 <div class="line3"></div>
             </div>
-            <div class="lang-toggle">
-                <button class="lang-btn active" data-lang="fr" aria-label="Français">🇫🇷 <span class="lang-code">FR</span></button>
-                <button class="lang-btn" data-lang="en" aria-label="English">🇬🇧 <span class="lang-code">EN</span></button>
-            </div>
         </div>
     </nav>
 
+    <!-- ===== HERO ===== -->
     <header class="hero" id="accueil">
         <div class="hero-content">
             <div class="profile-img-container">
                 <img src="./image/photoGlenn.jpg" alt="Glenn" class="profile-img">
             </div>
-            
+
             <h1 data-i18n="hero.greeting">Bonjour, je suis <span class="text-highlight">Glenn</span></h1>
-            
+
             <p class="hero-text" data-i18n="hero.text">
-                J'ai <span id="age-span" class="text-highlight bold"></span> ans. Passionné par la data et le développement, 
+                J'ai <span id="age-span" class="text-highlight bold"></span> ans. Passionné par la data et le développement,
                 je construis des solutions pour éclairer la prise de décision et optimiser les processus.
             </p>
 
-            <div class="cta-buttons">
-                <a href="parcours.html" class="btn btn-primary" data-i18n="hero.btn.journey">
-                    Voir mon <span class="bold">Parcours</span> <i class="fa-solid fa-arrow-right"></i>
-                </a>
-                <a href="projets.html" class="btn btn-outline" data-i18n="hero.btn.projects">
-                    <i class="fa-solid fa-folder-open"></i> Mes Projets
-                </a>
-            </div>
             <!-- ===== SKILLS TICKER ===== -->
             <div class="skills-ticker-wrap" aria-label="Compétences techniques">
                 <div class="skills-ticker-track" id="skillsTrack">
@@ -295,176 +86,292 @@
                     <span class="skill-badge"><i class="devicon-azure-plain colored"></i> Azure</span>
                     <span class="skill-badge"><i class="devicon-javascript-plain colored"></i> JavaScript</span>
                     <span class="skill-badge"><i class="devicon-git-plain colored"></i> Git</span>
-                    <span class="skill-badge"><i class="fa-solid fa-database" style="color:#0077ff"></i> ETL / Data</span>
+                    <span class="skill-badge"><i class="fa-solid fa-database" style="color:#3b82f6"></i> ETL / Data</span>
                     <span class="skill-badge"><i class="devicon-html5-plain colored"></i> HTML / CSS</span>
-                    <!-- Série 2 — copie exacte pour le seamless loop -->
-                    <span class="skill-badge"><i class="devicon-python-plain colored"></i> Python</span>
-                    <span class="skill-badge"><i class="devicon-postgresql-plain colored"></i> SQL</span>
-                    <span class="skill-badge"><i class="devicon-django-plain colored"></i> Django</span>
-                    <span class="skill-badge"><i class="fa-solid fa-chart-bar" style="color:#f2b700"></i> Power BI</span>
-                    <span class="skill-badge"><i class="devicon-r-plain colored"></i> R</span>
-                    <span class="skill-badge"><i class="devicon-azure-plain colored"></i> Azure</span>
-                    <span class="skill-badge"><i class="devicon-javascript-plain colored"></i> JavaScript</span>
-                    <span class="skill-badge"><i class="devicon-git-plain colored"></i> Git</span>
-                    <span class="skill-badge"><i class="fa-solid fa-database" style="color:#0077ff"></i> ETL / Data</span>
-                    <span class="skill-badge"><i class="devicon-html5-plain colored"></i> HTML / CSS</span>
+                    <!-- Série 2 — copie exacte pour la boucle sans couture -->
+                    <span class="skill-badge" aria-hidden="true"><i class="devicon-python-plain colored"></i> Python</span>
+                    <span class="skill-badge" aria-hidden="true"><i class="devicon-postgresql-plain colored"></i> SQL</span>
+                    <span class="skill-badge" aria-hidden="true"><i class="devicon-django-plain colored"></i> Django</span>
+                    <span class="skill-badge" aria-hidden="true"><i class="fa-solid fa-chart-bar" style="color:#f2b700"></i> Power BI</span>
+                    <span class="skill-badge" aria-hidden="true"><i class="devicon-r-plain colored"></i> R</span>
+                    <span class="skill-badge" aria-hidden="true"><i class="devicon-azure-plain colored"></i> Azure</span>
+                    <span class="skill-badge" aria-hidden="true"><i class="devicon-javascript-plain colored"></i> JavaScript</span>
+                    <span class="skill-badge" aria-hidden="true"><i class="devicon-git-plain colored"></i> Git</span>
+                    <span class="skill-badge" aria-hidden="true"><i class="fa-solid fa-database" style="color:#3b82f6"></i> ETL / Data</span>
+                    <span class="skill-badge" aria-hidden="true"><i class="devicon-html5-plain colored"></i> HTML / CSS</span>
                 </div>
             </div>
         </div>
     </header>
 
+    <!-- ===== MON PARCOURS : MINI ROADMAP HORIZONTALE ===== -->
+    <section class="journey-section" id="parcours-apercu">
+        <div class="container">
+            <div class="section-head">
+                <div>
+                    <h2 class="section-title" data-i18n="roadmap.title">Mon Parcours</h2>
+                    <p class="section-subtitle" data-i18n="roadmap.subtitle">Des études à l'alternance : les étapes clés en un coup d'œil.</p>
+                </div>
+                <div class="section-controls">
+                    <button class="round-btn" id="roadmapPrev" type="button" aria-label="Étape précédente" data-i18n-aria="roadmap.prev">
+                        <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
+                    </button>
+                    <button class="round-btn" id="roadmapNext" type="button" aria-label="Étape suivante" data-i18n-aria="roadmap.next">
+                        <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="roadmap-scroller" id="roadmapScroller" tabindex="0" role="region" aria-label="Mon Parcours">
+                <ol class="roadmap-track">
+
+                    <li class="rm-step">
+                        <span class="rm-dot" aria-hidden="true"></span>
+                        <article class="rm-card">
+                            <span class="rm-period" data-i18n="roadmap.bac.period">2021</span>
+                            <h3 class="rm-title" data-i18n="roadmap.bac.title">Baccalauréat Scientifique</h3>
+                            <p class="rm-desc" data-i18n="roadmap.bac.desc">Un socle scientifique solide, obtenu à Brazzaville.</p>
+                            <a class="rm-link" href="parcours.html#bac" data-i18n="roadmap.more">Voir le détail</a>
+                        </article>
+                    </li>
+
+                    <li class="rm-step">
+                        <span class="rm-dot" aria-hidden="true"></span>
+                        <article class="rm-card">
+                            <span class="rm-period" data-i18n="roadmap.but.period">2021 – 2024</span>
+                            <h3 class="rm-title" data-i18n="roadmap.but.title">BUT Science des Données</h3>
+                            <p class="rm-desc" data-i18n="roadmap.but.desc">Obtention du Bac+3 : analyse, visualisation et projets d'équipe.</p>
+                            <a class="rm-link" href="parcours.html#but" data-i18n="roadmap.more">Voir le détail</a>
+                        </article>
+                    </li>
+
+                    <li class="rm-step">
+                        <span class="rm-dot" aria-hidden="true"></span>
+                        <article class="rm-card">
+                            <span class="rm-period" data-i18n="roadmap.seolis.period">Avr – Juin 2023</span>
+                            <h3 class="rm-title" data-i18n="roadmap.seolis.title">Stage Data Analyst — Séolis</h3>
+                            <p class="rm-desc" data-i18n="roadmap.seolis.desc">Première expérience data au contact des métiers.</p>
+                            <a class="rm-link" href="parcours.html#seolis" data-i18n="roadmap.more">Voir le détail</a>
+                        </article>
+                    </li>
+
+                    <li class="rm-step">
+                        <span class="rm-dot" aria-hidden="true"></span>
+                        <article class="rm-card">
+                            <span class="rm-period" data-i18n="roadmap.dsh.period">2023 – 2024</span>
+                            <h3 class="rm-title" data-i18n="roadmap.dsh.title">Alternance — Deux-Sèvres Habitat</h3>
+                            <p class="rm-desc" data-i18n="roadmap.dsh.desc">Pilotage SI &amp; ERP, analyses décisionnelles.</p>
+                            <a class="rm-link" href="parcours.html#dsh" data-i18n="roadmap.more">Voir le détail</a>
+                        </article>
+                    </li>
+
+                    <li class="rm-step">
+                        <span class="rm-dot" aria-hidden="true"></span>
+                        <article class="rm-card">
+                            <span class="rm-period" data-i18n="roadmap.m2.period">2024 – 2026</span>
+                            <h3 class="rm-title" data-i18n="roadmap.m2.title">Master 2 MSI — SIA</h3>
+                            <p class="rm-desc" data-i18n="roadmap.m2.desc">Bac+5 : systèmes d'information, projets collectifs et cas réels.</p>
+                            <a class="rm-link" href="parcours.html#m2" data-i18n="roadmap.more">Voir le détail</a>
+                        </article>
+                    </li>
+
+                    <li class="rm-step">
+                        <span class="rm-dot" aria-hidden="true"></span>
+                        <article class="rm-card">
+                            <span class="rm-period" data-i18n="roadmap.abb.period">Avr – Sept 2026</span>
+                            <h3 class="rm-title" data-i18n="roadmap.abb.title">Stage Pricing &amp; Data — ABB</h3>
+                            <p class="rm-desc" data-i18n="roadmap.abb.desc">Analyse tarifaire &amp; BI, qualité de la donnée.</p>
+                            <a class="rm-link" href="parcours.html#abb" data-i18n="roadmap.more">Voir le détail</a>
+                        </article>
+                    </li>
+
+                </ol>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== PROJETS À LA UNE ===== -->
     <section class="projects-section" id="projets-apercu">
-        <h2 class="section-title" data-i18n="featured.title">Projets à la une</h2>
-        <p class="section-subtitle" data-i18n="featured.subtitle">Découvrez l'intégralité de mes travaux sur la page dédiée.</p>
-
-        <div class="slider-container">
-            <button class="slider-btn prev-btn" id="prevBtn">
-                <i class="fa-solid fa-chevron-left"></i>
-            </button>
-
-            <div class="slider-wrapper">
-                
-                <div class="slide active">
-                    <a href="projets.html" class="slide-link">
-                        <img src="image/auto-ecoles.jpg" alt="Analyse Auto-Écoles">
-                        <div class="slide-content">
-                            <h3 data-i18n="featured.slide1.title">Analyse Auto-Écoles</h3>
-                            <p data-i18n="featured.slide1.desc">Webscraping, API & Cartographie Interactive</p>
-                        </div>
-                    </a>
+        <div class="container">
+            <div class="section-head">
+                <div>
+                    <h2 class="section-title" data-i18n="featured.title">Projets à la une</h2>
+                    <p class="section-subtitle" data-i18n="featured.subtitle">Découvrez l'intégralité de mes travaux sur la page dédiée.</p>
                 </div>
-
-                <div class="slide">
-                    <a href="projets.html" class="slide-link">
-                        <img src="image/sold_house.jpg" alt="Investissement Immobilier">
-                        <div class="slide-content">
-                            <h3 data-i18n="featured.slide2.title">Investissement Immobilier</h3>
-                            <p data-i18n="featured.slide2.desc">Préparation de données et Dashboard dynamique</p>
-                        </div>
-                    </a>
-                </div>
-
-                <div class="slide">
-                    <a href="projets.html" class="slide-link">
-                         <img src="image/PUN_01.jpg" alt="Tableau de bord">
-                        <div class="slide-content">
-                            <h3 data-i18n="featured.slide3.title">Tableau de bord Décisionnel</h3>
-                            <p data-i18n="featured.slide3.desc">État de l'art des étudiants de l'IUT de Poitiers</p>
-                        </div>
-                    </a>
-                </div>
-
+                <a href="projets.html" class="btn btn-primary" data-i18n="featured.all">Voir tous les projets</a>
             </div>
 
-            <button class="slider-btn next-btn" id="nextBtn">
-                <i class="fa-solid fa-chevron-right"></i>
-            </button>
-            
-            <div class="dots-container" id="dotsContainer"></div>
-        </div>
-        
-        <div style="margin-top: 30px;">
-            <a href="projets.html" class="btn btn-primary" data-i18n="featured.all">Voir tous les projets</a>
+            <div class="slider-container">
+                <button class="slider-btn prev-btn" id="prevBtn" type="button" aria-label="Projet précédent" data-i18n-aria="featured.prev">
+                    <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
+                </button>
+
+                <div class="slider-wrapper">
+
+                    <div class="slide active">
+                        <a href="projets.html" class="slide-link">
+                            <img src="image/auto-ecoles.jpg" alt="Analyse Auto-Écoles">
+                            <div class="slide-content">
+                                <h3 data-i18n="featured.slide1.title">Analyse Auto-Écoles</h3>
+                                <p data-i18n="featured.slide1.desc">Webscraping, API &amp; Cartographie Interactive</p>
+                            </div>
+                        </a>
+                    </div>
+
+                    <div class="slide">
+                        <a href="projets.html" class="slide-link">
+                            <img src="image/sold_house.jpg" alt="Investissement Immobilier">
+                            <div class="slide-content">
+                                <h3 data-i18n="featured.slide2.title">Investissement Immobilier</h3>
+                                <p data-i18n="featured.slide2.desc">Préparation de données et Dashboard dynamique</p>
+                            </div>
+                        </a>
+                    </div>
+
+                    <div class="slide">
+                        <a href="projets.html" class="slide-link">
+                            <img src="image/PUN_01.jpg" alt="Tableau de bord">
+                            <div class="slide-content">
+                                <h3 data-i18n="featured.slide3.title">Tableau de bord Décisionnel</h3>
+                                <p data-i18n="featured.slide3.desc">État de l'art des étudiants de l'IUT de Poitiers</p>
+                            </div>
+                        </a>
+                    </div>
+
+                </div>
+
+                <button class="slider-btn next-btn" id="nextBtn" type="button" aria-label="Projet suivant" data-i18n-aria="featured.next">
+                    <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+                </button>
+
+                <div class="dots-container" id="dotsContainer"></div>
+            </div>
         </div>
     </section>
 
+    <!-- ===== HOBBIES : PISTE DÉFILANTE, CARTES TILT 3D ===== -->
     <section class="hobby-carousel-section" id="hobbies">
-        <h2 class="section-title" data-i18n="index.hobbies.title">Ce qui m'anime</h2>
-        <p class="section-subtitle" data-i18n="index.hobbies.subtitle">Mes centres d'intérêt et passions en dehors de la donnée.</p>
-
-        <div class="hobby-carousel-container">
-
-            <!-- Slide 1 : Montage -->
-            <div class="hobby-slide active" data-href="hobbies.html#montage">
-                <a href="hobbies.html#montage" class="hobby-card-unique">
-                    <img class="hcu-img" src="image/montage.jpg" alt="Montage Vidéo">
-                    <div class="hcu-body">
-                        <div class="hcu-icon"><i class="fa-solid fa-camera"></i></div>
-                        <div class="hcu-text">
-                            <h3 data-i18n="index.hobbies.video">Montage Photo/Vidéo</h3>
-                            <p data-i18n="index.hobbies.video.sub">Créativité visuelle &amp; storytelling</p>
-                        </div>
-                    </div>
-                </a>
+        <div class="container">
+            <div class="section-head">
+                <div>
+                    <h2 class="section-title" data-i18n="index.hobbies.title">Ce qui m'anime</h2>
+                    <p class="section-subtitle" data-i18n="index.hobbies.subtitle">Mes centres d'intérêt et passions en dehors de la donnée.</p>
+                </div>
+                <div class="section-controls">
+                    <button class="round-btn" id="hobbyToggle" type="button" aria-label="Mettre en pause le défilement" data-i18n-aria="hobbies.pause" aria-pressed="false">
+                        <i class="fa-solid fa-pause" aria-hidden="true"></i>
+                    </button>
+                    <button class="round-btn" id="hobbyPrev" type="button" aria-label="Hobby précédent" data-i18n-aria="hobbies.prev">
+                        <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
+                    </button>
+                    <button class="round-btn" id="hobbyNext" type="button" aria-label="Hobby suivant" data-i18n-aria="hobbies.next">
+                        <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+                    </button>
+                </div>
             </div>
-
-            <!-- Slide 2 : Basket -->
-            <div class="hobby-slide" data-href="hobbies.html#basket">
-                <a href="hobbies.html#basket" class="hobby-card-unique">
-                    <img class="hcu-img" src="https://images.unsplash.com/photo-1546519638-68e109498ffc?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Basketball">
-                    <div class="hcu-body">
-                        <div class="hcu-icon"><i class="fa-solid fa-basketball"></i></div>
-                        <div class="hcu-text">
-                            <h3 data-i18n="index.hobbies.basket">Basket-ball</h3>
-                            <p data-i18n="index.hobbies.basket.sub">Esprit d'équipe &amp; compétition</p>
-                        </div>
-                    </div>
-                </a>
-            </div>
-
-            <!-- Slide 3 : Échecs -->
-            <div class="hobby-slide" data-href="hobbies.html#echecs">
-                <a href="hobbies.html#echecs" class="hobby-card-unique">
-                    <img class="hcu-img" src="./image/echecsIndex.webp" alt="Échecs">
-                    <div class="hcu-body">
-                        <div class="hcu-icon"><i class="fa-solid fa-chess"></i></div>
-                        <div class="hcu-text">
-                            <h3 data-i18n="index.hobbies.chess">Échecs</h3>
-                            <p data-i18n="index.hobbies.chess.sub">Stratégie &amp; anticipation</p>
-                        </div>
-                    </div>
-                </a>
-            </div>
-
         </div>
 
-        <!-- Progress bar -->
-        <div class="hobby-progress-bar"><div class="hobby-progress-fill" id="hobbyProgressFill"></div></div>
+        <div class="hobby-scroller" id="hobbyScroller">
+            <div class="hobby-track" id="hobbyTrack">
 
-        <!-- Arrows + dots -->
-        <div class="hobby-arrows">
-            <button class="hobby-arrow-btn" id="hobbyPrev" aria-label="Précédent">
-                <i class="fa-solid fa-chevron-left"></i>
-            </button>
-            <div class="hobby-dots" id="hobbyDots"></div>
-            <button class="hobby-arrow-btn" id="hobbyNext" aria-label="Suivant">
-                <i class="fa-solid fa-chevron-right"></i>
-            </button>
+                <!-- Montage -->
+                <a href="hobbies.html#montage" class="hobby-tilt">
+                    <div class="ht-inner">
+                        <div class="ht-media"><img src="image/montage.jpg" alt="Montage Vidéo" draggable="false"></div>
+                        <div class="ht-body">
+                            <div class="ht-icon"><i class="fa-solid fa-camera" aria-hidden="true"></i></div>
+                            <div class="ht-text">
+                                <h3 data-i18n="index.hobbies.video">Montage Photo/Vidéo</h3>
+                                <p data-i18n="index.hobbies.video.sub">Créativité visuelle &amp; storytelling</p>
+                            </div>
+                        </div>
+                        <span class="ht-glare" aria-hidden="true"></span>
+                    </div>
+                </a>
+
+                <!-- Basket -->
+                <a href="hobbies.html#basket" class="hobby-tilt">
+                    <div class="ht-inner">
+                        <div class="ht-media"><img src="https://images.unsplash.com/photo-1546519638-68e109498ffc?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Basketball" draggable="false"></div>
+                        <div class="ht-body">
+                            <div class="ht-icon"><i class="fa-solid fa-basketball" aria-hidden="true"></i></div>
+                            <div class="ht-text">
+                                <h3 data-i18n="index.hobbies.basket">Basket-ball</h3>
+                                <p data-i18n="index.hobbies.basket.sub">Esprit d'équipe &amp; compétition</p>
+                            </div>
+                        </div>
+                        <span class="ht-glare" aria-hidden="true"></span>
+                    </div>
+                </a>
+
+                <!-- Échecs -->
+                <a href="hobbies.html#echecs" class="hobby-tilt">
+                    <div class="ht-inner">
+                        <div class="ht-media"><img src="./image/echecsIndex.webp" alt="Échecs" draggable="false"></div>
+                        <div class="ht-body">
+                            <div class="ht-icon"><i class="fa-solid fa-chess" aria-hidden="true"></i></div>
+                            <div class="ht-text">
+                                <h3 data-i18n="index.hobbies.chess">Échecs</h3>
+                                <p data-i18n="index.hobbies.chess.sub">Stratégie &amp; anticipation</p>
+                            </div>
+                        </div>
+                        <span class="ht-glare" aria-hidden="true"></span>
+                    </div>
+                </a>
+
+                <!-- Sport / Bonus -->
+                <a href="hobbies.html#muscu" class="hobby-tilt">
+                    <div class="ht-inner">
+                        <div class="ht-media"><img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Sport" draggable="false"></div>
+                        <div class="ht-body">
+                            <div class="ht-icon"><i class="fa-solid fa-dumbbell" aria-hidden="true"></i></div>
+                            <div class="ht-text">
+                                <h3 data-i18n="index.hobbies.bonus">Sport / Bonus</h3>
+                                <p data-i18n="index.hobbies.bonus.sub">Musculation &amp; discipline</p>
+                            </div>
+                        </div>
+                        <span class="ht-glare" aria-hidden="true"></span>
+                    </div>
+                </a>
+
+            </div>
         </div>
     </section>
 
+    <!-- ===== CONTACT ===== -->
     <section class="contact-section" id="contact">
         <div class="contact-container">
             <h2 class="section-title" data-i18n="contact.title">Restons en contact</h2>
-            
+
             <div class="contact-cards">
-                
+
                 <div class="contact-card">
                     <div class="icon-box"><i class="fa-solid fa-envelope"></i></div>
                     <h3 data-i18n="contact.email.label">Email</h3>
                     <a href="mailto:g.madzoua@gmail.com" class="contact-link">g.madzoua@gmail.com</a>
-                </div> 
+                </div>
+
                 <div class="contact-card">
                     <div class="icon-box"><i class="fa-brands fa-linkedin-in"></i></div>
                     <h3 data-i18n="contact.linkedin.label">LinkedIn</h3>
-                    <a href="https://www.linkedin.com/in/glenn-madzou-a-miere" target="_blank" class="contact-link" data-i18n="contact.linkedin.link">Mon Profil</a>
+                    <a href="https://www.linkedin.com/in/glenn-madzou-a-miere" target="_blank" rel="noopener" class="contact-link" data-i18n="contact.linkedin.link">Mon Profil</a>
                 </div>
 
                 <div class="contact-card">
                     <div class="icon-box"><i class="fa-solid fa-location-dot"></i></div>
                     <h3 data-i18n="contact.location.label">Localisation</h3>
-                    <a href="https://share.google/5uQ5yOItN16KvZ741" target="_blank" class="location-link">
+                    <a href="https://share.google/5uQ5yOItN16KvZ741" target="_blank" rel="noopener" class="location-link">
                         <i class="fa-solid fa-location-dot"></i>
                         <span>Lyon / France</span>
                     </a>
-                    <a href="https://share.google/5uQ5yOItN16KvZ741" target="_blank" class="location-link">
+                    <a href="https://share.google/5uQ5yOItN16KvZ741" target="_blank" rel="noopener" class="location-link">
                         <i class="fa-solid fa-location-dot"></i>
                         <span>Paris / France</span>
                     </a>
                 </div>
 
-            </div> 
-        </div> 
+            </div>
+        </div>
     </section>
 
     <footer>

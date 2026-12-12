@@ -1,234 +1,36 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" data-theme="dark">
 <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="dark light">
     <title>Hobbies — Glenn</title>
-    <link href="https://fonts.googleapis.com/css2?family=Cardo&family=Pathway+Gothic+One&display=swap" rel="stylesheet">
+
+    <!-- Thème appliqué avant le premier rendu (évite le flash) : choix sauvegardé, sinon prefers-color-scheme -->
+    <script>
+        (function () {
+            try {
+                var t = localStorage.getItem('theme');
+                if (t !== 'light' && t !== 'dark') {
+                    t = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+                }
+                document.documentElement.setAttribute('data-theme', t);
+            } catch (e) { /* thème sombre par défaut */ }
+        })();
+    </script>
+
+    <!-- Polices : Satoshi (titres + texte) · Space Mono (données, badges, dates) -->
+    <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="./css/global.css">
-    <style>
-        body { padding-top: 70px; background-color: var(--light); }
-
-        /* ===== PAGE HEADER ===== */
-        .hobbies-page-header {
-            text-align: center;
-            padding: 50px 20px 40px;
-            background: linear-gradient(160deg, #eef4ff 0%, #f5f6fa 60%);
-            position: relative;
-            overflow: hidden;
-        }
-        .hobbies-page-header::before {
-            content: '';
-            position: absolute;
-            width: 350px; height: 350px;
-            background: radial-gradient(circle, rgba(0,119,255,0.08), transparent 70%);
-            top: -80px; right: -60px;
-            border-radius: 50%; pointer-events: none;
-        }
-        .hobbies-page-header h1 {
-            font-family: var(--font-title);
-            font-size: 42px;
-            color: var(--primary);
-            margin-bottom: 10px;
-            position: relative;
-            z-index: 1;
-        }
-        .hobbies-page-header .subtitle {
-            font-size: 15px;
-            color: var(--text-grey);
-            max-width: 600px;
-            margin: 0 auto;
-            position: relative; z-index: 1;
-        }
-
-        /* ===== HOBBY SECTION ===== */
-        .hobby-section {
-            max-width: 1200px;
-            margin: 0 auto 50px;
-            padding: 0 20px;
-        }
-
-        /* Intro bloc */
-        .hobby-intro {
-            text-align: center;
-            max-width: 800px;
-            margin: 0 auto 30px;
-            padding: 28px 30px;
-            background: var(--white);
-            border-radius: 16px;
-            box-shadow: 0 8px 24px rgba(16,24,40,0.06);
-            border-left: 4px solid var(--primary);
-            text-align: left;
-        }
-        .hobby-intro h2 {
-            font-family: var(--font-title);
-            font-size: 28px;
-            color: var(--dark);
-            margin-bottom: 10px;
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-        .hobby-intro h2 i {
-            color: var(--primary);
-            font-size: 24px;
-            width: 42px; height: 42px;
-            background: rgba(0,119,255,0.08);
-            border-radius: 10px;
-            display: flex; align-items: center; justify-content: center;
-            flex-shrink: 0;
-        }
-        .hobby-intro p {
-            font-size: 15px;
-            line-height: 1.65;
-            color: var(--text-grey);
-        }
-
-        /* ===== GALLERY GRID ===== */
-        .hobby-gallery {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 14px;
-            width: 100%;
-        }
-        .gallery-item {
-            position: relative;
-            height: 240px;
-            border-radius: 14px;
-            overflow: hidden;
-            box-shadow: 0 6px 18px rgba(0,0,0,0.09);
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-            cursor: pointer;
-            background: #000;
-        }
-        .gallery-item:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 14px 30px rgba(0,119,255,0.14);
-        }
-        .gallery-item img, .gallery-item video {
-            width: 100%; height: 100%;
-            object-fit: cover;
-            transition: transform 0.45s ease, opacity 0.3s ease;
-        }
-        .gallery-item:hover img { transform: scale(1.06); opacity: 0.92; }
-
-        /* Overlay hover */
-        .gallery-item::after {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(to top, rgba(0,119,255,0.25), transparent);
-            opacity: 0;
-            transition: opacity 0.3s ease;
-            border-radius: 14px;
-        }
-        .gallery-item:hover::after { opacity: 1; }
-
-        /* Play icon on video items */
-        .video-item .play-icon {
-            position: absolute;
-            top: 50%; left: 50%;
-            transform: translate(-50%, -50%);
-            font-size: 36px;
-            color: white;
-            opacity: 0.85;
-            text-shadow: 0 2px 12px rgba(0,0,0,0.5);
-            pointer-events: none;
-            z-index: 2;
-        }
-
-        /* ===== SEPARATOR ===== */
-        .hobby-separator {
-            border: 0;
-            height: 1px;
-            background: linear-gradient(to right, transparent, rgba(0,119,255,0.15), transparent);
-            margin: 50px auto;
-            max-width: 800px;
-        }
-
-        /* ===== RESPONSIVE ===== */
-        @media (max-width: 900px) {
-            .hobby-gallery { grid-template-columns: repeat(2, 1fr); }
-        }
-        @media (max-width: 500px) {
-            /* 2 colonnes sur mobile aussi pour garder le format 2x2 */
-            .hobby-gallery { grid-template-columns: repeat(2, 1fr); gap: 8px; }
-            .gallery-item { height: 160px; }
-            .hobbies-page-header h1 { font-size: 32px; }
-        }
-
-        /* ===== LIGHTBOX ===== */
-        .lightbox {
-            display: none;
-            position: fixed;
-            inset: 0;
-            background: rgba(0,0,0,0.93);
-            z-index: 9999;
-            align-items: center;
-            justify-content: center;
-            backdrop-filter: blur(6px);
-            -webkit-backdrop-filter: blur(6px);
-        }
-        .lightbox.open { display: flex; animation: lbFadeIn 0.22s ease; }
-        @keyframes lbFadeIn { from { opacity:0; } to { opacity:1; } }
-
-        .lightbox-img {
-            max-width: 92vw;
-            max-height: 86vh;
-            border-radius: 10px;
-            box-shadow: 0 24px 70px rgba(0,0,0,0.6);
-            object-fit: contain;
-            transition: transform 0.25s ease;
-            display: block;
-        }
-
-        .lightbox-close {
-            position: absolute;
-            top: 16px; right: 18px;
-            background: rgba(255,255,255,0.12);
-            border: none; color: white;
-            font-size: 22px;
-            width: 44px; height: 44px;
-            border-radius: 50%;
-            cursor: pointer;
-            display: flex; align-items: center; justify-content: center;
-            transition: background 0.2s, transform 0.2s;
-            z-index: 10000;
-        }
-        .lightbox-close:hover { background: rgba(255,255,255,0.28); transform: scale(1.1); }
-
-        .lb-nav {
-            position: absolute; top: 50%; transform: translateY(-50%);
-            background: rgba(255,255,255,0.12);
-            border: none; color: white;
-            font-size: 20px;
-            width: 50px; height: 50px;
-            border-radius: 50%;
-            cursor: pointer;
-            display: flex; align-items: center; justify-content: center;
-            transition: background 0.2s, transform 0.2s;
-            z-index: 10000;
-        }
-        .lb-nav:hover { background: rgba(255,255,255,0.28); transform: translateY(-50%) scale(1.1); }
-        .lb-prev { left: 14px; }
-        .lb-next { right: 14px; }
-
-        .lb-counter {
-            position: absolute; bottom: 18px; left: 50%; transform: translateX(-50%);
-            color: rgba(255,255,255,0.55);
-            font-size: 13px;
-            font-family: var(--font-title);
-            letter-spacing: 1px;
-            pointer-events: none;
-        }
-
-        /* Curseur pour indiquer que les photos sont cliquables */
-        .gallery-item { cursor: zoom-in !important; }
-        .gallery-item.video-item { cursor: pointer !important; }
-    </style>
 </head>
-<body>
+<body class="subpage">
+
     <nav class="navbar">
         <div class="nav-container">
             <a href="index.html" class="logo">Glenn<span> M-A-M</span></a>
@@ -236,14 +38,20 @@
                 <li><a href="index.html" data-i18n="nav.home">Accueil</a></li>
                 <li><a href="projets.html" data-i18n="nav.projects">Mes Projets</a></li>
                 <li><a href="parcours.html" data-i18n="nav.journey">Mon Parcours</a></li>
-                <li><a href="hobbies.html" class="active">Hobbies</a></li>
+                <li><a href="hobbies.html" class="active" data-i18n="nav.hobbies">Hobbies</a></li>
                 <li><a href="index.html#contact" data-i18n="nav.contact">Contact</a></li>
             </ul>
-            <div class="burger"><div class="line1"></div><div class="line2"></div><div class="line3"></div></div>
-            <div class="lang-toggle">
-                <button class="lang-btn active" data-lang="fr" aria-label="Français">🇫🇷 <span class="lang-code">FR</span></button>
-                <button class="lang-btn" data-lang="en" aria-label="English">🇬🇧 <span class="lang-code">EN</span></button>
+            <div class="nav-tools">
+                <button class="theme-toggle" type="button" aria-label="Changer de thème clair / sombre" title="Changer de thème clair / sombre" data-i18n-aria="theme.toggle">
+                    <i class="fa-solid fa-sun" aria-hidden="true"></i>
+                    <i class="fa-solid fa-moon" aria-hidden="true"></i>
+                </button>
+                <div class="lang-toggle">
+                    <button class="lang-btn active" data-lang="fr" aria-label="Français">🇫🇷 <span class="lang-code">FR</span></button>
+                    <button class="lang-btn" data-lang="en" aria-label="English">🇬🇧 <span class="lang-code">EN</span></button>
+                </div>
             </div>
+            <div class="burger" aria-label="Menu"><div class="line1"></div><div class="line2"></div><div class="line3"></div></div>
         </div>
     </nav>
 
