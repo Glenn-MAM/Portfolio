@@ -177,9 +177,8 @@ python -m http.server 8000
 
 **Glenn Madzou-A-Miere**  
 Master 2 MSI — Parcours SIA — Jean Moulin Lyon III  
-📧 [glenn.madzou-a-miere@univ-lyon3.fr](mailto:glenn.madzou-a-miere@univ-lyon3.fr)  
+📧 [gmadzoua@gmail.com](mailto:gmadzoua@gmail.com)  
 🔗 [LinkedIn](https://www.linkedin.com/in/glenn-madzou-a-miere)  
-📦 [GitHub](https://github.com/Glenn-MAM)
 
 ---
 
